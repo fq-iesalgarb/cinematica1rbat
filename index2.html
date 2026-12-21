@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <link rel="icon" type="image/svg+xml" href="favicon2.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categoria 2: Acceleració Normal i Radi de Curvatura - 1r de Batxillerat | IES Algarb</title>
+
+  <!-- KaTeX per al renderitzat de fórmules científiques -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-color: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #0284c7;
+      --solution-bg: #f1f5f9;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-color: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --accent: #38bdf8;
+      --solution-bg: #0f172a;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-size: 16px;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--border-color);
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .header-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .center-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-color);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--border-color);
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      margin-bottom: 25px;
+    }
+
+    .category-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .statement-box {
+      border-left: 4px solid var(--primary);
+      padding-left: 18px;
+      margin-bottom: 25px;
+    }
+
+    .statement-box p {
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .math-display {
+      text-align: center;
+      margin: 15px 0;
+      overflow-x: auto;
+      font-size: 1.15rem;
+    }
+
+    .questions-list {
+      margin-left: 20px;
+      margin-bottom: 25px;
+    }
+
+    .questions-list li {
+      margin-bottom: 12px;
+      padding-left: 5px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .solutions-panel {
+      display: none;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .solutions-panel.visible {
+      display: block;
+    }
+
+    .solution-item {
+      background-color: var(--solution-bg);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .solution-item h3 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .solution-item p {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="header-info">
+        <span class="center-name">IES Algarb · Departament de Física i Química</span>
+        <h1>Física i Química 1r de Batxillerat</h1>
+      </div>
+      <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">
+        🌙 Mode Fosc
+      </button>
+    </header>
+
+    <main class="card">
+      <div class="category-title">Categoria 2: Càlculs d'acceleració normal i radi de curvatura</div>
+      
+      <div class="statement-box">
+        <p><strong>Enunciat:</strong></p>
+        <p id="statement-text">
+          <!-- Enunciat generat per JS -->
+        </p>
+      </div>
+
+      <p><strong>Calcula:</strong></p>
+      <ol type="a" class="questions-list" id="questions-list">
+        <!-- Preguntes generades per JS -->
+      </ol>
+
+      <div class="controls">
+        <button class="btn btn-primary" onclick="generateNewExercise()">
+          🔄 Generar un nou exercici
+        </button>
+        <button class="btn btn-secondary" onclick="toggleSolutions()">
+          👁️ Desplegar / Ocultar solucions
+        </button>
+      </div>
+
+      <div class="solutions-panel" id="solutionsPanel">
+        <h2 style="margin-bottom: 15px; color: var(--primary); font-size: 1.2rem;">Resolució completa pas a pas</h2>
+        <div id="solutionsContent">
+          <!-- Solucions generades per JS -->
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      IES Algarb · Recurs interactiu per a l'estudi de la Cinemàtica Vectorial i Components Intrínseques (1r de Batxillerat).
+    </footer>
+  </div>
+
+  <script>
+    // Funcions d'involucració de KaTeX per evitar caràcters '$' sense formatar
+    function mInline(latex) {
+      return katex.renderToString(latex, { throwOnError: false, displayMode: false });
+    }
+
+    function mBlock(latex) {
+      return `<div class="math-display">${katex.renderToString(latex, { throwOnError: false, displayMode: true })}</div>`;
+    }
+
+    // Funcions auxiliars per a nombres realistes
+    function getRandomFloat(min, max, decimals = 1) {
+      const val = Math.random() * (max - min) + min;
+      return parseFloat(val.toFixed(decimals));
+    }
+
+    function getRandomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function fmt(num, decimals = null) {
+      const str = decimals !== null ? num.toFixed(decimals) : num.toString();
+      return str.replace('.', ',');
+    }
+
+    function generateNewExercise() {
+      // Paràmetres nets i realistes per a 1r de Batxillerat
+      const t = getRandomFloat(1.0, 5.0, 1);
+      const v = getRandomFloat(10.0, 30.0, 1);
+      const rho_exact = getRandomInt(12, 45);
+      const at = getRandomFloat(3.0, 15.0, 1);
+
+      // Decidim aleatòriament si es demana l'acceleració normal o el radi de curvatura (50% probabilitat)
+      const askForRho = Math.random() < 0.5;
+
+      let an, rho;
+
+      if (askForRho) {
+        // Opció A: Es dona a_n i es demana calcular rho
+        an = parseFloat(((v * v) / rho_exact).toFixed(2));
+        rho = parseFloat(((v * v) / an).toFixed(2));
+
+        // Renderització de l'enunciat
+        document.getElementById('statement-text').innerHTML = `
+          Un cos es desplaça descrivint una trajectòria corba. En l'instant ${mInline(`t = ${fmt(t)}\\text{ s}`)}, la seva velocitat instantània té un mòdul de ${mInline(`v = ${fmt(v)}\\text{ m/s}`)} i l'acceleració normal que experimenta en aquest punt és ${mInline(`a_n = ${fmt(an)}\\text{ m/s}^2`)}.
+        `;
+
+        // Renderització de les preguntes
+        document.getElementById('questions-list').innerHTML = `
+          <li>El radi de curvatura ${mInline('\\rho')} (o ${mInline('r')}) de la trajectòria en aquest instant.</li>
+          <li>Si en aquest mateix instant l'acceleració tangencial és ${mInline(`a_t = ${fmt(at)}\\text{ m/s}^2`)}, determina el mòdul de l'acceleració total ${mInline('|\\vec{a}|')}.</li>
+        `;
+
+        // Càlcul de la solució exacta
+        const a_total = Math.sqrt(at * at + an * an);
+
+        // Renderització de les solucions
+        document.getElementById('solutionsContent').innerHTML = `
+          <div class="solution-item">
+            <h3>a) Radi de curvatura ${mInline('\\rho')} de la trajectòria</h3>
+            <p>La relació entre la velocitat instantània ${mInline('v')}, l'acceleració normal ${mInline('a_n')} i el radi de curvatura ${mInline('\\rho')} ve donada per l'expressió:</p>
+            ${mBlock('a_n = \\frac{v^2}{\\rho}')}
+            <p>Aïllant el radi de curvatura ${mInline('\\rho')}:</p>
+            ${mBlock('\\rho = \\frac{v^2}{a_n}')}
+            <p>Substituint les dades conegudes (${mInline(`v = ${fmt(v)}\\text{ m/s}`)} i ${mInline(`a_n = ${fmt(an)}\\text{ m/s}^2`)}):</p>
+            ${mBlock(`\\rho = \\frac{(${fmt(v)})^2}{${fmt(an)}} = \\frac{${fmt(v * v, 2)}}{${fmt(an)}} \\approx \\mathbf{${fmt(rho, 2)} \\quad [\\text{m}]}`)}
+          </div>
+
+          <div class="solution-item">
+            <h3>b) Mòdul de l'acceleració total ${mInline('|\\vec{a}|')}</h3>
+            <p>Les components intrínseques de l'acceleració (tangencial ${mInline('a_t')} i normal ${mInline('a_n')}) són mútuament perpendiculars (${mInline('a_t \\perp a_n')}). Per tant, el mòdul del vector acceleració total s'obté aplicant el teorema de Pitàgores:</p>
+            ${mBlock('|\\vec{a}| = \\sqrt{a_t^2 + a_n^2}')}
+            <p>Substituint ${mInline(`a_t = ${fmt(at)}\\text{ m/s}^2`)} i ${mInline(`a_n = ${fmt(an)}\\text{ m/s}^2`)}:</p>
+            ${mBlock(`|\\vec{a}| = \\sqrt{(${fmt(at)})^2 + (${fmt(an)})^2}`)}
+            ${mBlock(`|\\vec{a}| = \\sqrt{${fmt(at * at, 2)} + ${fmt(an * an, 2)}} = \\sqrt{${fmt(at * at + an * an, 2)}} \\approx \\mathbf{${fmt(a_total, 2)} \\quad [\\text{m/s}^2]}`)}
+          </div>
+        `;
+
+      } else {
+        // Opció B: Es dona rho i es demana calcular a_n
+        rho = rho_exact;
+        an = parseFloat(((v * v) / rho).toFixed(2));
+
+        // Renderització de l'enunciat
+        document.getElementById('statement-text').innerHTML = `
+          Un cos es desplaça descrivint una trajectòria corba amb un radi de curvatura de ${mInline(`\\rho = ${fmt(rho)}\\text{ m}`)}. En l'instant ${mInline(`t = ${fmt(t)}\\text{ s}`)}, la seva velocitat instantània té un mòdul de ${mInline(`v = ${fmt(v)}\\text{ m/s}`)}.
+        `;
+
+        // Renderització de les preguntes
+        document.getElementById('questions-list').innerHTML = `
+          <li>L'acceleració normal ${mInline('a_n')} que experimenta el cos en aquest instant.</li>
+          <li>Si en aquest mateix instant l'acceleració tangencial és ${mInline(`a_t = ${fmt(at)}\\text{ m/s}^2`)}, determina el mòdul de l'acceleració total ${mInline('|\\vec{a}|')}.</li>
+        `;
+
+        // Càlcul de la solució exacta
+        const a_total = Math.sqrt(at * at + an * an);
+
+        // Renderització de les solucions
+        document.getElementById('solutionsContent').innerHTML = `
+          <div class="solution-item">
+            <h3>a) Acceleració normal ${mInline('a_n')} que experimenta el cos</h3>
+            <p>L'acceleració normal o centrípeta ${mInline('a_n')} quantifica el canvi en la direcció del vector velocitat i es calcula mitjançant la fórmula:</p>
+            ${mBlock('a_n = \\frac{v^2}{\\rho}')}
+            <p>Substituint les dades conegudes (${mInline(`v = ${fmt(v)}\\text{ m/s}`)} i ${mInline(`\\rho = ${fmt(rho)}\\text{ m}`)}):</p>
+            ${mBlock(`a_n = \\frac{(${fmt(v)})^2}{${fmt(rho)}} = \\frac{${fmt(v * v, 2)}}{${fmt(rho)}} \\approx \\mathbf{${fmt(an, 2)} \\quad [\\text{m/s}^2]}`)}
+          </div>
+
+          <div class="solution-item">
+            <h3>b) Mòdul de l'acceleració total ${mInline('|\\vec{a}|')}</h3>
+            <p>Les components intrínseques de l'acceleració (tangencial ${mInline('a_t')} i normal ${mInline('a_n')}) són mútuament perpendiculars (${mInline('a_t \\perp a_n')}). Per tant, el mòdul del vector acceleració total s'obté aplicant el teorema de Pitàgores:</p>
+            ${mBlock('|\\vec{a}| = \\sqrt{a_t^2 + a_n^2}')}
+            <p>Substituint ${mInline(`a_t = ${fmt(at)}\\text{ m/s}^2`)} i ${mInline(`a_n = ${fmt(an)}\\text{ m/s}^2`)}:</p>
+            ${mBlock(`|\\vec{a}| = \\sqrt{(${fmt(at)})^2 + (${fmt(an)})^2}`)}
+            ${mBlock(`|\\vec{a}| = \\sqrt{${fmt(at * at, 2)} + ${fmt(an * an, 2)}} = \\sqrt{${fmt(at * at + an * an, 2)}} \\approx \\mathbf{${fmt(a_total, 2)} \\quad [\\text{m/s}^2]}`)}
+          </div>
+        `;
+      }
+    }
+
+    function toggleSolutions() {
+      const panel = document.getElementById('solutionsPanel');
+      panel.classList.toggle('visible');
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      
+      const btn = document.getElementById('themeToggleBtn');
+      btn.innerHTML = newTheme === 'dark' ? '☀️ Mode Clar' : '🌙 Mode Fosc';
+      localStorage.setItem('theme', newTheme);
+    }
+
+    // Esperar que KaTeX estigui carregat abans de generar el primer exercici
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.getElementById('themeToggleBtn').innerHTML = savedTheme === 'dark' ? '☀️ Mode Clar' : '🌙 Mode Fosc';
+
+      const checkKatex = setInterval(() => {
+        if (window.katex) {
+          clearInterval(checkKatex);
+          generateNewExercise();
+        }
+      }, 50);
+    });
+  </script>
+</body>
+</html>
