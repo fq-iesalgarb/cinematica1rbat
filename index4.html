@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pràctica d'Equació de la Trajectòria - 1r de Batxillerat | IES Algarb</title>
+
+  <!-- KaTeX per al renderitzat de fórmules científiques -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-color: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #0284c7;
+      --solution-bg: #f1f5f9;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-color: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --accent: #38bdf8;
+      --solution-bg: #0f172a;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-size: 16px;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--border-color);
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .header-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .center-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-color);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--border-color);
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      margin-bottom: 25px;
+    }
+
+    .category-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .statement-box {
+      border-left: 4px solid var(--primary);
+      padding-left: 18px;
+      margin-bottom: 25px;
+    }
+
+    .statement-box p {
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .math-display {
+      text-align: center;
+      margin: 15px 0;
+      overflow-x: auto;
+      font-size: 1.15rem;
+    }
+
+    .questions-list {
+      margin-left: 20px;
+      margin-bottom: 25px;
+    }
+
+    .questions-list li {
+      margin-bottom: 12px;
+      padding-left: 5px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .solutions-panel {
+      display: none;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .solutions-panel.visible {
+      display: block;
+    }
+
+    .solution-item {
+      background-color: var(--solution-bg);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .solution-item h3 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .solution-item p {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="header-info">
+        <span class="center-name">IES Algarb · Departament de Física i Química</span>
+        <h1>Física i Química 1r de Batxillerat</h1>
+      </div>
+      <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">
+        🌙 Mode Fosc
+      </button>
+    </header>
+
+    <main class="card">
+      <div class="category-title">Categoria 4: Equació de la trajectòria a partir d'equacions paramètriques</div>
+      
+      <div class="statement-box">
+        <p><strong>Enunciat:</strong></p>
+        <p id="statement-intro">El vector de posició d'una partícula que es mou en el pla XY ve donat per:</p>
+        <div class="math-display" id="vector-equation">
+          <!-- Contingut generat amb KaTeX -->
+        </div>
+      </div>
+
+      <p><strong>Calcula:</strong></p>
+      <ol type="a" class="questions-list" id="questions-list">
+        <!-- Contingut generat per JS amb KaTeX -->
+      </ol>
+
+      <div class="controls">
+        <button class="btn btn-primary" onclick="generateNewExercise()">
+          🔄 Generar un nou exercici
+        </button>
+        <button class="btn btn-secondary" onclick="toggleSolutions()">
+          👁️ Desplegar / Ocultar solucions
+        </button>
+      </div>
+
+      <div class="solutions-panel" id="solutionsPanel">
+        <h2 style="margin-bottom: 15px; color: var(--primary); font-size: 1.2rem;">Resolució completa pas a pas</h2>
+        <div id="solutionsContent">
+          <!-- Contingut generat amb KaTeX -->
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      IES Algarb · Recurs interactiu per a la deducció de l'Equació de la Trajectòria (1r de Batxillerat).
+    </footer>
+  </div>
+
+  <script>
+    // Funcions d'involucració de KaTeX per evitar caràcters '$' sense formatar
+    function mInline(latex) {
+      return katex.renderToString(latex, { throwOnError: false, displayMode: false });
+    }
+
+    function mBlock(latex) {
+      return `<div class="math-display">${katex.renderToString(latex, { throwOnError: false, displayMode: true })}</div>`;
+    }
+
+    function getRandomInt(min, max) {
+      let val = 0;
+      while (val === 0) {
+        val = Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+      return val;
+    }
+
+    function formatFraction(num, den) {
+      const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+      const common = Math.abs(gcd(num, den));
+      const n = num / common;
+      const d = den / common;
+      if (d === 1) return `${n}`;
+      return `\\frac{${n}}{${d}}`;
+    }
+
+    function generateNewExercise() {
+      const a = getRandomInt(1, 5); // Coeficient x de t
+      const b = getRandomInt(1, 4); // Coeficient y de t^2
+      const c = getRandomInt(1, 6); // Constant y
+
+      // Renderització de la introducció de l'enunciat i preguntes amb KaTeX
+      document.getElementById('statement-intro').innerHTML = `El vector de posició d'una partícula que es mou en el pla ${mInline('XY')} ve donat per:`;
+      document.getElementById('questions-list').innerHTML = `
+        <li>Les equacions paramètriques del moviment ${mInline('x(t)')} i ${mInline('y(t)')}.</li>
+        <li>L'equació explícita de la trajectòria ${mInline('y(x)')} eliminant la variable temps (${mInline('t')}).</li>
+      `;
+
+      // Renderització de l'equació principal
+      const eqContainer = document.getElementById('vector-equation');
+      eqContainer.innerHTML = mBlock(`\\vec{r}(t) = ${a > 1 ? a : ''}t\\hat{i} + (${b > 1 ? b : ''}t^2 + ${c})\\hat{j} \\quad [\\text{m}]`);
+
+      // Càlculs i simplificacions per a y(x)
+      const fracCoeff = formatFraction(b, a * a);
+      const bPrefix = b > 1 ? `${b} \\cdot ` : '';
+
+      const solContainer = document.getElementById('solutionsContent');
+      solContainer.innerHTML = `
+        <div class="solution-item">
+          <h3>a) Equacions paramètriques del moviment ${mInline('x(t)')} i ${mInline('y(t)')}</h3>
+          <p>Les equacions paramètriques corresponen a les components escalarment independents del vector de posició ${mInline('\\vec{r}(t) = x(t)\\hat{i} + y(t)\\hat{j}')}:</p>
+          ${mBlock(`x(t) = ${a > 1 ? a : ''}t \\quad [\\text{m}]`)}
+          ${mBlock(`y(t) = ${b > 1 ? b : ''}t^2 + ${c} \\quad [\\text{m}]`)}
+        </div>
+
+        <div class="solution-item">
+          <h3>b) Equació explícita de la trajectòria ${mInline('y(x)')}</h3>
+          <p><strong>Pas 1:</strong> Aïllam el paràmetre temps (${mInline('t')}) de l'equació paramètrica de la posició horitzontal ${mInline('x(t)')}:</p>
+          ${mBlock(`x = ${a > 1 ? a : ''}t \\implies t = ${a === 1 ? 'x' : `\\frac{x}{${a}}`}`)}
+
+          <p><strong>Pas 2:</strong> Substituïm l'expressió del temps ${mInline('t')} en l'equació paramètrica de la posició vertical ${mInline('y(t)')}:</p>
+          ${mBlock(`y = ${b > 1 ? b : ''}\\left(${a === 1 ? 'x' : `\\frac{x}{${a}}`}\\right)^2 + ${c}`)}
+
+          <p><strong>Pas 3:</strong> Operam algebraicament per obtenir la funció cartesiana ${mInline('y(x)')}:</p>
+          ${mBlock(`y(x) = ${bPrefix}\\frac{x^2}{${a * a}} + ${c} = \\mathbf{${fracCoeff === '1' ? '' : fracCoeff} x^2 + ${c} \\quad [\\text{m}]}`)}
+
+          <p><em>Conclusió: La trajectòria descrita per la partícula correspon a una <strong>paràbola</strong> cartesiana desplaçada ${c} unitats en l'eix vertical.</em></p>
+        </div>
+      `;
+    }
+
+    function toggleSolutions() {
+      const panel = document.getElementById('solutionsPanel');
+      panel.classList.toggle('visible');
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      
+      const btn = document.getElementById('themeToggleBtn');
+      btn.innerHTML = newTheme === 'dark' ? '☀️ Mode Clar' : '🌙 Mode Fosc';
+      localStorage.setItem('theme', newTheme);
+    }
+
+    // Esperar que KaTeX estigui carregat abans de generar el primer exercici
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.getElementById('themeToggleBtn').innerHTML = savedTheme === 'dark' ? '☀️ Mode Clar' : '🌙 Mode Fosc';
+
+      const checkKatex = setInterval(() => {
+        if (window.katex) {
+          clearInterval(checkKatex);
+          generateNewExercise();
+        }
+      }, 50);
+    });
+  </script>
+</body>
+</html>
